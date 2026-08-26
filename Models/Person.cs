@@ -1,8 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Models
 {
+    [Index(nameof(Name))]
+    [Index(nameof(Name), nameof(LastName), IsUnique = true)]
     public class Person
     {
         [Column(Order = 1)]

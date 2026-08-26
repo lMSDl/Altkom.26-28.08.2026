@@ -99,10 +99,10 @@ namespace DAL.Migrations
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("nvarchar(450)")
                         .HasColumnName("FirstName")
                         .HasColumnOrder(3);
 
@@ -110,6 +110,12 @@ namespace DAL.Migrations
                         .HasColumnType("decimal(11,0)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name");
+
+                    b.HasIndex("Name", "LastName")
+                        .IsUnique()
+                        .HasFilter("[FirstName] IS NOT NULL");
 
                     b.ToTable("People");
                 });
