@@ -145,7 +145,16 @@ namespace DAL.Migrations
 
                     b.HasKey("ProductId");
 
+                    b.HasIndex("Name")
+                        .IsUnique()
+                        .HasFilter("[ProductName] IS NOT NULL");
+
+                    SqlServerIndexBuilderExtensions.IncludeProperties(b.HasIndex("Name"), new[] { "Price" });
+
                     b.HasIndex("OrderId");
+
+                    b.HasIndex("Name", "Price")
+                        .HasDatabaseName("IX_Product_Name_Price");
 
                     b.ToTable("Products", (string)null);
                 });

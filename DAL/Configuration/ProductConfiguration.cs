@@ -12,6 +12,10 @@ namespace DAL.Configuration
             builder.Property(x => x.Price).HasPrecision(10,2);
             builder.Property(x => x.Name).HasColumnName("ProductName").IsRequired(false).HasMaxLength(24);
 
+            builder.HasIndex(x => x.Name).IsUnique() //tworzymy index na kolumnie Name i ustawiamy go jako unikalny
+                .IncludeProperties(x => x.Price); //załączamy kolumnę Price do indexu, aby przyspieszyć zapytania 
+            builder.HasIndex(x => new {x.Name, x.Price}) //tworzymy index na kolumnach Name i Price
+                .HasDatabaseName("IX_Product_Name_Price");
         }
     }
 }
