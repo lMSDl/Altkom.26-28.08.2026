@@ -27,6 +27,19 @@ namespace DAL
             }
         }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            //ręczna rejestracja konfiguracji dla poszczególnych klas
+            /*modelBuilder.ApplyConfiguration(new Configuration.ProductConfiguration());
+            modelBuilder.ApplyConfiguration(new Configuration.OrderConfiguration());*/
+
+            //automatyczna rejestracja konfiguracji dla wszystkich klas implementujących IEntityTypeConfiguration we wskazanym assembly
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(MyContext).Assembly);
+
+
+            base.OnModelCreating(modelBuilder);
+        }
+
 
         public DbSet<Person> People { get; set; }
         public DbSet<Address> Addresses { get; set; }
