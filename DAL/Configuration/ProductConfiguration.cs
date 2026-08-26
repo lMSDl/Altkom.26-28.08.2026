@@ -20,6 +20,9 @@ namespace DAL.Configuration
             //ustawienie kolumny obliczanej ProductInfo, która łączy wartości kolumn ProductName i Price w jeden ciąg znaków
             //stored: true oznacza, że wartość kolumny obliczanej będzie przechowywana w bazie danych, a nie obliczana przy każdym odczycie
             builder.Property(x => x.ProductInfo).HasComputedColumnSql("[ProductName] + ' ' + CAST([Price] AS NVARCHAR(10))", stored: true);
+
+            builder.Property(x => x.Description).HasDefaultValue("None") //ustawiamy wartość domyślną dla kolumny Description na "None"
+                .ValueGeneratedOnAdd(); //informuje EF aby pominął ustawianie wartości dla kolumny Description podczas dodawania nowego rekordu, jeśli nie zostanie podana wartość. W takim przypadku zostanie użyta wartość domyślna "None".
         }
     }
 }

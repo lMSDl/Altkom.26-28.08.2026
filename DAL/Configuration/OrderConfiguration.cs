@@ -11,6 +11,7 @@ namespace DAL.Configuration
     {
         public void Configure(EntityTypeBuilder<Order> builder)
         {
+            builder.Property(x => x.OrderDate).HasDefaultValueSql("GETDATE()").IsRequired().ValueGeneratedOnAdd();
         }
     }
 }
