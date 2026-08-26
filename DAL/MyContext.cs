@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Models;
 
 namespace DAL
 {
@@ -25,5 +26,9 @@ namespace DAL
                 optionsBuilder.UseSqlServer(_connectionString);
             }
         }
+
+
+        public DbSet<Person> People { get; set; }
+        public DbSet<Address> Addresses { get; set; }
     }
 }
