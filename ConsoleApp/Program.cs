@@ -27,14 +27,14 @@ var serviceProvider = serviceCollection.BuildServiceProvider();
     context.Database.EnsureCreated();
 }*/
 
-using (var context = ContextWithConnectionString(configuration))
+/*using (var context = ContextWithConnectionString(configuration))
 {
     context.Database.EnsureDeleted();
-}
+}*/
 
 using (var context = ContextWithDbContextOptions(configuration))
 {
-    context.Database.EnsureCreated();
+    context.Database.Migrate();
 }
 
 

@@ -5,7 +5,10 @@ namespace DAL
 {
     public class MyContext : DbContext
     {
+        public MyContext()
+        {
 
+        }
         public MyContext(string connectionString)
         {
             _connectionString = connectionString;
@@ -21,9 +24,9 @@ namespace DAL
         {
             base.OnConfiguring(optionsBuilder);
 
-            if (!optionsBuilder.IsConfigured && !string.IsNullOrEmpty(_connectionString))
+            if (!optionsBuilder.IsConfigured)
             {
-                optionsBuilder.UseSqlServer(_connectionString);
+                optionsBuilder.UseSqlServer(_connectionString ?? string.Empty);
             }
         }
 
