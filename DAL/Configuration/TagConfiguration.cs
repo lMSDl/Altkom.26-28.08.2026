@@ -12,6 +12,11 @@ namespace DAL.Configuration
         public void Configure(EntityTypeBuilder<Tag> builder)
         {
             builder.HasNoKey();
+
+            //kolumna obliczana w bazie danych, która zwraca aktualną datę i czas
+            //stored nie może być użyty, ponieważ SQL Server nie pozwala na użycie funkcji GETDATE() w kolumnie obliczanej przechowywanej
+            //Property<DateTime>("Time") - shadow property
+            builder.Property<DateTime>("Time").HasComputedColumnSql("GETDATE()");
         }
     }
 }
