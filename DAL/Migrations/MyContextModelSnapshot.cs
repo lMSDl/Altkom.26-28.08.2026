@@ -174,6 +174,46 @@ namespace DAL.Migrations
                     b.ToTable("Products", (string)null);
                 });
 
+            modelBuilder.Entity("Models.Relations.Car", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Car");
+                });
+
+            modelBuilder.Entity("Models.Relations.Registration", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CarId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CarId")
+                        .IsUnique();
+
+                    b.ToTable("Registration");
+                });
+
             modelBuilder.Entity("Models.Tag", b =>
                 {
                     b.Property<DateTime>("Time")
@@ -195,9 +235,25 @@ namespace DAL.Migrations
                         .HasForeignKey("OrderId");
                 });
 
+            modelBuilder.Entity("Models.Relations.Registration", b =>
+                {
+                    b.HasOne("Models.Relations.Car", "Car")
+                        .WithOne("Registration")
+                        .HasForeignKey("Models.Relations.Registration", "CarId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Car");
+                });
+
             modelBuilder.Entity("Models.Order", b =>
                 {
                     b.Navigation("Products");
+                });
+
+            modelBuilder.Entity("Models.Relations.Car", b =>
+                {
+                    b.Navigation("Registration");
                 });
 #pragma warning restore 612, 618
         }
