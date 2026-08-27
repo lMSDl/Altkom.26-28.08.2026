@@ -21,6 +21,11 @@ namespace DAL.Configuration
 
             //budujemy relację 1:N między Car a Owner, gdzie Owner jest głównym bytem, a Car jest zależnym bytem.
             builder.HasOne(x => x.Owner).WithMany(x => x.Cars);
+
+            //budujemy relację N:N między Car a Driver, gdzie Car i Driver są głównymi bytami.
+            builder.HasMany(x => x.Drivers).WithMany(x => x.Cars)
+                //wymuszenie nazwy tabeli łączącej Car i Driver w bazie danych, ponieważ domyślnie EF Core tworzy nazwę tabeli łączącej na podstawie nazw bytów, ale w naszym przypadku chcemy mieć kontrolę nad nazwą tabeli łączącej.
+                .UsingEntity("CarDriverRelation");
         }
     }
 }

@@ -7,5 +7,6 @@
 
         public Registration? Registration { get; set; }
         public Owner? Owner { get; set; }
+        public ICollection<Driver> Drivers { get; set; }
     }
 }

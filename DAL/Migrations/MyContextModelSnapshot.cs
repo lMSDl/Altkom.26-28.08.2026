@@ -22,6 +22,21 @@ namespace DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CarDriverRelation", b =>
+                {
+                    b.Property<int>("CarsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DriversId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CarsId", "DriversId");
+
+                    b.HasIndex("DriversId");
+
+                    b.ToTable("CarDriverRelation");
+                });
+
             modelBuilder.Entity("Models.Address", b =>
                 {
                     b.Property<int>("Id")
@@ -41,7 +56,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Addresses", (string)null);
+                    b.ToTable("Addresses");
                 });
 
             modelBuilder.Entity("Models.Animal", b =>
@@ -60,7 +75,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Key");
 
-                    b.ToTable("Animal", (string)null);
+                    b.ToTable("Animal");
                 });
 
             modelBuilder.Entity("Models.Localization", b =>
@@ -73,7 +88,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Longitude", "Latitude");
 
-                    b.ToTable("Localization", (string)null);
+                    b.ToTable("Localization");
                 });
 
             modelBuilder.Entity("Models.Order", b =>
@@ -91,7 +106,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Order", (string)null);
+                    b.ToTable("Order");
                 });
 
             modelBuilder.Entity("Models.Person", b =>
@@ -123,7 +138,7 @@ namespace DAL.Migrations
                         .IsUnique()
                         .HasFilter("[FirstName] IS NOT NULL");
 
-                    b.ToTable("People", (string)null);
+                    b.ToTable("People");
                 });
 
             modelBuilder.Entity("Models.Product", b =>
@@ -193,7 +208,24 @@ namespace DAL.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Car", (string)null);
+                    b.ToTable("Car");
+                });
+
+            modelBuilder.Entity("Models.Relations.Driver", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Driver");
                 });
 
             modelBuilder.Entity("Models.Relations.Owner", b =>
@@ -210,7 +242,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Owner", (string)null);
+                    b.ToTable("Owner");
                 });
 
             modelBuilder.Entity("Models.Relations.Registration", b =>
@@ -233,7 +265,7 @@ namespace DAL.Migrations
                     b.HasIndex("CarId")
                         .IsUnique();
 
-                    b.ToTable("Registration", (string)null);
+                    b.ToTable("Registration");
                 });
 
             modelBuilder.Entity("Models.Tag", b =>
@@ -247,7 +279,22 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("Tag", (string)null);
+                    b.ToTable("Tag");
+                });
+
+            modelBuilder.Entity("CarDriverRelation", b =>
+                {
+                    b.HasOne("Models.Relations.Car", null)
+                        .WithMany()
+                        .HasForeignKey("CarsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Models.Relations.Driver", null)
+                        .WithMany()
+                        .HasForeignKey("DriversId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Models.Product", b =>
