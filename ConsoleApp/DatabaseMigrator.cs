@@ -11,7 +11,7 @@ namespace ConsoleApp
             where TContext : DbContext
         {
             using var context = contextFactory();
-            //context.Database.EnsureDeleted();
+            context.Database.EnsureDeleted();
             //context.Database.EnsureCreated();
             context.Database.Migrate();
         }
