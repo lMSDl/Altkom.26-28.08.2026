@@ -41,7 +41,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Addresses");
+                    b.ToTable("Addresses", (string)null);
                 });
 
             modelBuilder.Entity("Models.Animal", b =>
@@ -60,7 +60,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Key");
 
-                    b.ToTable("Animal");
+                    b.ToTable("Animal", (string)null);
                 });
 
             modelBuilder.Entity("Models.Localization", b =>
@@ -73,7 +73,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Longitude", "Latitude");
 
-                    b.ToTable("Localization");
+                    b.ToTable("Localization", (string)null);
                 });
 
             modelBuilder.Entity("Models.Order", b =>
@@ -91,7 +91,7 @@ namespace DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Order");
+                    b.ToTable("Order", (string)null);
                 });
 
             modelBuilder.Entity("Models.Person", b =>
@@ -123,7 +123,7 @@ namespace DAL.Migrations
                         .IsUnique()
                         .HasFilter("[FirstName] IS NOT NULL");
 
-                    b.ToTable("People");
+                    b.ToTable("People", (string)null);
                 });
 
             modelBuilder.Entity("Models.Product", b =>
@@ -186,9 +186,31 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("OwnerId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Car");
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("Car", (string)null);
+                });
+
+            modelBuilder.Entity("Models.Relations.Owner", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Owner", (string)null);
                 });
 
             modelBuilder.Entity("Models.Relations.Registration", b =>
@@ -211,7 +233,7 @@ namespace DAL.Migrations
                     b.HasIndex("CarId")
                         .IsUnique();
 
-                    b.ToTable("Registration");
+                    b.ToTable("Registration", (string)null);
                 });
 
             modelBuilder.Entity("Models.Tag", b =>
@@ -225,7 +247,7 @@ namespace DAL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("Tag");
+                    b.ToTable("Tag", (string)null);
                 });
 
             modelBuilder.Entity("Models.Product", b =>
@@ -233,6 +255,15 @@ namespace DAL.Migrations
                     b.HasOne("Models.Order", null)
                         .WithMany("Products")
                         .HasForeignKey("OrderId");
+                });
+
+            modelBuilder.Entity("Models.Relations.Car", b =>
+                {
+                    b.HasOne("Models.Relations.Owner", "Owner")
+                        .WithMany("Cars")
+                        .HasForeignKey("OwnerId");
+
+                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("Models.Relations.Registration", b =>
@@ -254,6 +285,11 @@ namespace DAL.Migrations
             modelBuilder.Entity("Models.Relations.Car", b =>
                 {
                     b.Navigation("Registration");
+                });
+
+            modelBuilder.Entity("Models.Relations.Owner", b =>
+                {
+                    b.Navigation("Cars");
                 });
 #pragma warning restore 612, 618
         }

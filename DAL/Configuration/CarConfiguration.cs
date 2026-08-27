@@ -17,7 +17,10 @@ namespace DAL.Configuration
             builder.HasOne(x => x.Registration).WithOne(x => x.Car).HasForeignKey<Registration>("CarId") //osobna kolumna CarId w tabeli Registration jako klucz obcy do Car
             //.OnDelete(Microsoft.EntityFrameworkCore.DeleteBehavior.Cascade); //kaskadowe usuwanie Registration przy usuwaniu Car
             .OnDelete(Microsoft.EntityFrameworkCore.DeleteBehavior.Restrict); //zabronione usuwanie Car przy istnieniu powiązanego Registration
-            //.OnDelete(Microsoft.EntityFrameworkCore.DeleteBehavior.SetNull); //ustawienie wartości null w kolumnie CarId w tabeli Registration przy usuwaniu Car. W naszym przykładzie nie możliwe do zastosowania, ponieważ rejestracja nie może istnieć bez samochodu, więc kolumna CarId w tabeli Registration nie może być null.
+                                                                              //.OnDelete(Microsoft.EntityFrameworkCore.DeleteBehavior.SetNull); //ustawienie wartości null w kolumnie CarId w tabeli Registration przy usuwaniu Car. W naszym przykładzie nie możliwe do zastosowania, ponieważ rejestracja nie może istnieć bez samochodu, więc kolumna CarId w tabeli Registration nie może być null.
+
+            //budujemy relację 1:N między Car a Owner, gdzie Owner jest głównym bytem, a Car jest zależnym bytem.
+            builder.HasOne(x => x.Owner).WithMany(x => x.Cars);
         }
     }
 }

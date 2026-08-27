@@ -6,5 +6,6 @@
         public string Model { get; set; }
 
         public Registration? Registration { get; set; }
+        public Owner? Owner { get; set; }
     }
 }
