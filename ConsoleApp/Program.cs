@@ -46,3 +46,25 @@ using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)
     var allCompanies = context.Set<AbstractCompany>().ToList();
 
 }
+
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+{
+    for(int i = 0; i < 10; i++)
+    {
+        var employee = new Employee { Name = $"Employee {i}", Position = $"Position {i}", Age = i * 2 };
+        var educator = new Educator { Name = $"Educator {i}", Position = $"Position {i}", Salary = i * 1000 , Specialization = $"Specialization {i}", Age = i * 2 };
+        var student = new Student { Name = $"Student {i}", IndexNumber = i*123, Age = i * 2 };
+        context.Add(employee);
+        context.Add(educator);
+        context.Add(student);
+    }
+    context.SaveChanges();
+}
+
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+{
+    var employees = context.Set<Employee>().ToList();
+    var educators = context.Set<Educator>().ToList();
+    var students = context.Set<Student>().ToList();
+    var allPersons = context.Set<Unit>().ToList();
+}

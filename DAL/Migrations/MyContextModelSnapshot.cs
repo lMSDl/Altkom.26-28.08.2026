@@ -102,6 +102,28 @@ namespace DAL.Migrations
                     b.UseTphMappingStrategy();
                 });
 
+            modelBuilder.Entity("Models.Inheritance.Unit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Unit");
+
+                    b.UseTptMappingStrategy();
+                });
+
             modelBuilder.Entity("Models.Localization", b =>
                 {
                     b.Property<float>("Longitude")
@@ -339,6 +361,27 @@ namespace DAL.Migrations
                     b.HasDiscriminator().HasValue(2);
                 });
 
+            modelBuilder.Entity("Models.Inheritance.Employee", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Unit");
+
+                    b.Property<string>("Position")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Employee");
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Student", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Unit");
+
+                    b.Property<int>("IndexNumber")
+                        .HasColumnType("int");
+
+                    b.ToTable("Student");
+                });
+
             modelBuilder.Entity("Models.Inheritance.LargeCompany", b =>
                 {
                     b.HasBaseType("Models.Inheritance.SmallCompany");
@@ -351,6 +394,20 @@ namespace DAL.Migrations
                         .HasColumnType("int");
 
                     b.HasDiscriminator().HasValue(3);
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Educator", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Employee");
+
+                    b.Property<float>("Salary")
+                        .HasColumnType("real");
+
+                    b.Property<string>("Specialization")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Educator");
                 });
 
             modelBuilder.Entity("CarDriverRelation", b =>
@@ -402,6 +459,33 @@ namespace DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("Car");
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Employee", b =>
+                {
+                    b.HasOne("Models.Inheritance.Unit", null)
+                        .WithOne()
+                        .HasForeignKey("Models.Inheritance.Employee", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Student", b =>
+                {
+                    b.HasOne("Models.Inheritance.Unit", null)
+                        .WithOne()
+                        .HasForeignKey("Models.Inheritance.Student", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Educator", b =>
+                {
+                    b.HasOne("Models.Inheritance.Employee", null)
+                        .WithOne()
+                        .HasForeignKey("Models.Inheritance.Educator", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Models.Order", b =>
