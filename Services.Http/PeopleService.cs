@@ -28,7 +28,7 @@ namespace Services.Http
             throw new NotImplementedException();
         }
 
-        public Task<Person?> GetByIdAsync(int id)
+        public Task<Person?> GetByIdAsync(int id, bool includeRelated = false)
         {
             throw new NotImplementedException();
         }

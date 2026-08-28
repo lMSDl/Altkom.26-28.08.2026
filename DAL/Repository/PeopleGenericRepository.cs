@@ -26,5 +26,10 @@ namespace DAL.Repository
                 .ToArrayAsync();
             return people;
         }
+
+        protected override IQueryable<Person> Include()
+        {
+            return base.Include().Include(p => p.Address);
+        }
     }
 }

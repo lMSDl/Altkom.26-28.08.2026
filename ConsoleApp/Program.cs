@@ -32,7 +32,7 @@ using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)
 
     context.ChangeTracker.Clear();
 
-    person = await peopleService.GetByIdAsync(id);
+    person = await peopleService.GetByIdAsync(id, includeRelated: true);
 
     context.ChangeTracker.Clear();
 

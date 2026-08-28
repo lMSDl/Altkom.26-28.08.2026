@@ -45,9 +45,22 @@ namespace DAL.Repository
             return await _context.Set<T>().ToArrayAsync();
         }
 
-        public async Task<T?> GetByIdAsync(TKey id)
+        public async Task<T?> GetByIdAsync(TKey id, bool includeRelated = false)
         {
-            return await _context.Set<T>().FindAsync(id);
+            if (includeRelated)
+            {
+                // Assuming T has a navigation property named "RelatedEntities"
+                return await Include().FirstOrDefaultAsync(e => _getIdFunc(e).Equals(id));
+            }
+            else
+            {
+                return await _context.Set<T>().FindAsync(id);
+            }
+        }
+
+        protected virtual IQueryable<T> Include()
+        {
+            return _context.Set<T>();
         }
     }
 }

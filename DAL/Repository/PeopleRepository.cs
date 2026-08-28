@@ -43,9 +43,16 @@ namespace DAL.Repository
             return await _context.People.ToArrayAsync();
         }
 
-        public async Task<Person?> GetByIdAsync(int id)
+        public async Task<Person?> GetByIdAsync(int id, bool includeRelated = false)
         {
-            return await _context.People.FindAsync(id);
+            if (includeRelated)
+            {
+                return await _context.People.Include(p => p.Address).FirstOrDefaultAsync(p => p.Id == id);
+            }
+            else
+            {
+                return await _context.People.FindAsync(id);
+            }
         }
 
         public async Task<IEnumerable<Person>> GetByStringAsync(string @string)
