@@ -1,13 +1,7 @@
 ﻿using ConsoleApp;
-using DAL.Repository;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Models;
-using Models.Relations;
-using Services.Interfaces;
-using System.Runtime.ConstrainedExecution;
-using System.Security.Cryptography.X509Certificates;
+using Models.Inheritance;
 
 IConfiguration configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json")
@@ -22,46 +16,33 @@ CrudDemo.ReadInclude(configuration);
 CrudDemo.Remove(configuration);
 CrudDemo.LoadingRelatedData(configuration);
 
-
-using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)) {
-    IPeopleService peopleService = new PeopleRepository(context); 
-
-    var person = new Person { Name = "John", LastName = "Doe", PESEL = 12345678901 };
-    person.Address = new Address { Street = "Main St", City = "Anytown", PostalCode = "12345" };
-    int id = await peopleService.CreateAsync(person);
-
-    context.ChangeTracker.Clear();
-
-    person = await peopleService.GetByIdAsync(id, includeRelated: true);
-
-    context.ChangeTracker.Clear();
-
-    person.Id = 0;
-    person.Address = new Address { Street = "x", City = "x", PostalCode = "x" };
-    person.Name = "Tom";
-    await peopleService.UpdateAsync(id, person);
+var repositories = new Repositories(serviceProvider, configuration);
+await repositories.RunAsync();
 
 
-    context.ChangeTracker.Clear();
-    var omPeople = await peopleService.GetByStringAsync("om");
-}
-
-using (var scope = serviceProvider.CreateScope())
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
 {
-    var people = await scope.ServiceProvider.GetRequiredService<IPeopleService>().GetAllAsync();
-
-    Console.WriteLine();
+    for (int i = 0; i < 10; i++)
+    {
+        var company = new Company { Name = $"Company {i}", IsActive = Random.Shared.Next() % 2 == 0, Address = $"Address {i}" };
+        var smallCompany = new SmallCompany { Name = $"Small Company {i}", Owner = $"Owner {i}", NumberOfEmployees = i * 10 };
+        var largeCompany = new LargeCompany { Name = $"Large Company {i}", Owner = $"Owner {i}", CoOwner = $"CoOwner {i}", NumberOfDepartments = i, NumberOfEmployees = i * 10 };
+        context.Add(company);
+        context.Add(smallCompany);
+        context.Add(largeCompany);
+    }
+    context.SaveChanges();
 }
 
 
-using (var scope = serviceProvider.CreateScope())
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
 {
-    var productsService = scope.ServiceProvider.GetRequiredService<ICrudService<Product, int>>();
-    var products = await productsService.GetAllAsync();
-}
+    var companies = context.Set<Company>().ToList();
 
-using (var scope = serviceProvider.CreateScope())
-{
-    var carsService = scope.ServiceProvider.GetRequiredService<ICrudService<Car, int>>();
-    var cars = await carsService.GetAllAsync();
+    var smallCompanies = context.Set<SmallCompany>().ToList();
+
+    var largeCompanies = context.Set<LargeCompany>().ToList();
+
+    var allCompanies = context.Set<AbstractCompany>().ToList();
+
 }

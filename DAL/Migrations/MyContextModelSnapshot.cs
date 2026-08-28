@@ -78,6 +78,30 @@ namespace DAL.Migrations
                     b.ToTable("Animal");
                 });
 
+            modelBuilder.Entity("Models.Inheritance.AbstractCompany", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Companies", (string)null);
+
+                    b.HasDiscriminator<int>("Type").IsComplete(false);
+
+                    b.UseTphMappingStrategy();
+                });
+
             modelBuilder.Entity("Models.Localization", b =>
                 {
                     b.Property<float>("Longitude")
@@ -285,6 +309,48 @@ namespace DAL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.ToTable("Tag");
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Company", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.AbstractCompany");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.HasDiscriminator().HasValue(1);
+                });
+
+            modelBuilder.Entity("Models.Inheritance.SmallCompany", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.AbstractCompany");
+
+                    b.Property<int>("NumberOfEmployees")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Owner")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasDiscriminator().HasValue(2);
+                });
+
+            modelBuilder.Entity("Models.Inheritance.LargeCompany", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.SmallCompany");
+
+                    b.Property<string>("CoOwner")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("NumberOfDepartments")
+                        .HasColumnType("int");
+
+                    b.HasDiscriminator().HasValue(3);
                 });
 
             modelBuilder.Entity("CarDriverRelation", b =>
