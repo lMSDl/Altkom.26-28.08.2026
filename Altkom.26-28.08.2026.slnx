@@ -1,5 +1,7 @@
 <Solution>
+  <Project Path="ConsoleApp.DatabaseFirst/ConsoleApp.DatabaseFirst.csproj" />
   <Project Path="ConsoleApp/ConsoleApp.csproj" />
+  <Project Path="DAL.DatabaseFirst/DAL.DatabaseFirst.csproj" />
   <Project Path="DAL/DAL.csproj" />
   <Project Path="Models/Models.csproj" />
   <Project Path="Services.Http/Services.Http.csproj" />
