@@ -1,7 +1,9 @@
 ﻿using ConsoleApp;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Models.Inheritance;
+using Models.Relations;
 
 IConfiguration configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json")
@@ -92,4 +94,20 @@ using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)
     var yearReports = context.Set<YearReport>().ToList();
     var allDocuments = context.Set<Document>().ToList();
 
+}
+
+
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+{
+    //metoda do wywoływania procedur składowanych w bazie danych, które nie zwracają danych, np. procedury do aktualizacji lub usuwania danych
+    //context.Database.ExecuteSqlRaw(....
+
+    var sql = "EXEC GetCarByModel ";
+    var userParam = "Honda; drop table People";
+    //nie wolno wstrzykiwać parametrów bezpośrednio do zapytania SQL, ponieważ może to prowadzić do ataków typu SQL Injection
+    //var cars = context.Set<Car>().FromSqlRaw(sql + userParam).ToList();
+
+    //metody bezpiecznego przekazywania parametrów do zapytań SQL w Entity Framework Core:
+    //var cars = context.Set<Car>().FromSqlRaw("EXEC GetCarByModel @model = {0}", userParam).ToList();
+    var cars = context.Set<Car>().FromSqlInterpolated($"EXEC GetCarByModel @model = {userParam}").ToList();
 }
