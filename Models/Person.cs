@@ -20,7 +20,7 @@ namespace Models
 
         //NotMapped - 1) zabrania utworzenia tabeli dla encji jesli nie ma takiej encji jako DbSet
         //            2) nie mapujemy (nie wiążemy Address z Person) tej klasy do bazy danych mimo, że jest dodany DbSet w kontekście
-        [NotMapped]
+        //[NotMapped]
         public Address? Address { get; set; }
     }
 }

@@ -1,9 +1,11 @@
 ﻿using ConsoleApp;
+using DAL.Repository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Models;
 using Models.Relations;
+using Services.Interfaces;
 using System.Runtime.ConstrainedExecution;
 using System.Security.Cryptography.X509Certificates;
 
@@ -18,87 +20,35 @@ DatabaseMigrator.Migrate(() => MyContextFactory.ContextWithDependencyInjection(s
 CrudDemo.AddUpdateAttach(configuration);
 CrudDemo.ReadInclude(configuration);
 CrudDemo.Remove(configuration);
+CrudDemo.LoadingRelatedData(configuration);
 
 
-using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
-{
-    var car1 = new Car
-    {
-        Model = "Toyota",
-        Registration = new Registration
-        {
-            Number = "ABC123",
-        }
-    };
-    var car2 = new Car
-    {
-        Model = "Honda",
-        Registration = new Registration
-        {
-            Number = "ZXC123",
-        }
-    };
-    var car3 = new Car
-    {
-        Model = "Ford",
-        Registration = new Registration
-        {
-            Number = "QWE123",
-        }
-    };
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)) {
+    IPeopleService peopleService = new PeopleRepository(context); 
 
-    var owner1 = new Owner
-    {
-        Name = "Tom",
-        Cars = new List<Car> { car1, car3}
-    };
-    var owner2 = new Owner
-    {
-        Name = "Eddy",
-        Cars = new List<Car> { car2 }
-    };
+    var person = new Person { Name = "John", LastName = "Doe", PESEL = 12345678901 };
+    person.Address = new Address { Street = "Main St", City = "Anytown", PostalCode = "12345" };
+    int id = await peopleService.CreateAsync(person);
 
-    var driver = new Driver
-    {
-        Name = "Lisa",
-        Cars = new List<Car> { car2 }
-    };
-    var driver2 = new Driver
-    {
-        Name = "John",
-        Cars = new List<Car> { car2, car3, car1 }
-    };
+    context.ChangeTracker.Clear();
 
-    context.AddRange(owner1, owner2, driver, driver2);
+    person = await peopleService.GetByIdAsync(id);
 
-    context.SaveChanges();
+    context.ChangeTracker.Clear();
+
+    person.Id = 0;
+    person.Address = new Address { Street = "x", City = "x", PostalCode = "x" };
+    person.Name = "Tom";
+    await peopleService.UpdateAsync(id, person);
+
+
+    context.ChangeTracker.Clear();
+    var omPeople = await peopleService.GetByStringAsync("om");
 }
 
-using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+using (var scope = serviceProvider.CreateScope())
 {
-    Console.Clear();
-    //Eager loagin - pobieranie powiązanych danych w jednym zapytaniu
-    //AsSplitQuery - próbuje rozdzielić zapytanie na kilka zapytań
-    var cars = context.Set<Car>().AsSplitQuery().Where(x => (x.Id % 2) == 0).Include(x => x.Registration).Include(x => x.Owner).ThenInclude(x => x.Cars).Include(x => x.Drivers).ThenInclude(x => x.Cars).ToList();
-}
+    var people = await scope.ServiceProvider.GetRequiredService<IPeopleService>().GetAllAsync();
 
-using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
-{
-    //Explicit loding - pobieranie powiązanych danych w osobnych zapytaniach
-    var cars = context.Set<Car>().Where(x => (x.Id % 2) == 0).ToArray();
-    var carIds = cars.Select(x => x.Id).ToArray();
-    //Wczytanie powiązanych danych dla wszystkich samochodów 
-    context.Set<Registration>().Where(x => carIds.Contains(x.Car.Id)).Load();
-    context.Set<Owner>().Where(x => x.Cars.Any(c => carIds.Contains(c.Id))).Load();
-    context.Set<Driver>().Where(x => x.Cars.Any(c => carIds.Contains(c.Id))).Load();
-}
-
-using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
-{
-    //Explicit loding
-    var car = context.Set<Car>().Where(x => x.Id == 2).Single();
-    //wczytywanie powiązanych danych dla konkretnego samochodu
-    context.Entry(car).Collection(x => x.Drivers).Load();
-    context.Entry(car).Reference(x => x.Owner).Load();
-    context.Entry(car).Reference(x => x.Registration).Load();
+    Console.WriteLine();
 }

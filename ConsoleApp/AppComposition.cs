@@ -19,6 +19,9 @@ namespace ConsoleApp
                 .UseSqlServer(configuration.GetConnectionString("MyContextString"))
                 .LogTo(Console.WriteLine, LogLevel.Information));
 
+
+            services.AddTransient<Services.Interfaces.IPeopleService, DAL.Repository.PeopleRepository>();
+
             return services.BuildServiceProvider();
         }
     }
