@@ -35,3 +35,14 @@ dotnet tool uninstall --global dotnet-ef
    
    Update-Database [-connection "<conneciton string>"]
    ```
+* Db First
+  * CLI
+  ```
+  dotnet ef dbcontext scaffold <connection string> <provider package> [--output-dir <folder>] [--context <custom context name>] [-Force]
+  dotnet ef dbcontext scaffold "Server=(local);Database=EF;Integrated security=true" Microsoft.EntityFrameworkCore.SqlServer [--output-dir Models] [--context MyDbContext] [-F]
+  ```
+  * Package Manager Console
+  ```
+  Scaffold-DbContext <connection string> <provider package> [-o <folder>] [-context <custom context name>] [-f]
+  Scaffold-DbContext "Server=(local);Database=EFCore6;Integrated security=true" Microsoft.EntityFrameworkCore.SqlServer [-o Models] [-context MyDbContext] [-f]
+  ```
