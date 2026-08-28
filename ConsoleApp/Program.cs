@@ -68,3 +68,28 @@ using (var context = MyContextFactory.ContextWithDbContextOptions(configuration)
     var students = context.Set<Student>().ToList();
     var allPersons = context.Set<Unit>().ToList();
 }
+
+
+
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+{
+    for (int i = 0; i < 10; i++)
+    {
+        var form = new Form { DateTime = DateTime.Now.AddDays(i), FormType = $"FormType {i}" };
+        var report = new Report { DateTime = DateTime.Now.AddDays(i), Author = $"Author {i}" , Title = $"Title {i}" };
+        var yearReport = new YearReport { DateTime = DateTime.Now.AddDays(i), Author = $"Author {i}", Title = $"Title {i}", Year = 2000 + i };
+        context.Add(form);
+        context.Add(report);
+        context.Add(yearReport);
+    }
+    context.SaveChanges();
+}
+
+using (var context = MyContextFactory.ContextWithDbContextOptions(configuration))
+{
+    var forms = context.Set<Form>().ToList();
+    var reports = context.Set<Report>().ToList();
+    var yearReports = context.Set<YearReport>().ToList();
+    var allDocuments = context.Set<Document>().ToList();
+
+}

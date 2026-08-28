@@ -22,6 +22,8 @@ namespace DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.HasSequence("DocumentSequence");
+
             modelBuilder.Entity("CarDriverRelation", b =>
                 {
                     b.Property<int>("CarsId")
@@ -100,6 +102,25 @@ namespace DAL.Migrations
                     b.HasDiscriminator<int>("Type").IsComplete(false);
 
                     b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Document", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValueSql("NEXT VALUE FOR [DocumentSequence]");
+
+                    SqlServerPropertyBuilderExtensions.UseSequence(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable((string)null);
+
+                    b.UseTpcMappingStrategy();
                 });
 
             modelBuilder.Entity("Models.Inheritance.Unit", b =>
@@ -361,6 +382,32 @@ namespace DAL.Migrations
                     b.HasDiscriminator().HasValue(2);
                 });
 
+            modelBuilder.Entity("Models.Inheritance.Form", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Document");
+
+                    b.Property<string>("FormType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Form");
+                });
+
+            modelBuilder.Entity("Models.Inheritance.Report", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Document");
+
+                    b.Property<string>("Author")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable("Report");
+                });
+
             modelBuilder.Entity("Models.Inheritance.Employee", b =>
                 {
                     b.HasBaseType("Models.Inheritance.Unit");
@@ -394,6 +441,16 @@ namespace DAL.Migrations
                         .HasColumnType("int");
 
                     b.HasDiscriminator().HasValue(3);
+                });
+
+            modelBuilder.Entity("Models.Inheritance.YearReport", b =>
+                {
+                    b.HasBaseType("Models.Inheritance.Report");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.ToTable("YearReport");
                 });
 
             modelBuilder.Entity("Models.Inheritance.Educator", b =>
