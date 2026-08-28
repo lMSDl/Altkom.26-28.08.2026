@@ -6,7 +6,7 @@ namespace Models
 {
     [Index(nameof(Name))]
     [Index(nameof(Name), nameof(LastName), IsUnique = true)]
-    public class Person
+    public class Person /*: Entity*/
     {
         [Column(Order = 1)]
         public int Id { get; set; }

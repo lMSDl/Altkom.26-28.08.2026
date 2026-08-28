@@ -52,3 +52,16 @@ using (var scope = serviceProvider.CreateScope())
 
     Console.WriteLine();
 }
+
+
+using (var scope = serviceProvider.CreateScope())
+{
+    var productsService = scope.ServiceProvider.GetRequiredService<ICrudService<Product, int>>();
+    var products = await productsService.GetAllAsync();
+}
+
+using (var scope = serviceProvider.CreateScope())
+{
+    var carsService = scope.ServiceProvider.GetRequiredService<ICrudService<Car, int>>();
+    var cars = await carsService.GetAllAsync();
+}
